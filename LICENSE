@@ -1,16 +1,89 @@
-Copyright 2022-2023 3D Vision Group at the State Key Lab of CAD&CG,  
-Zhejiang University. All Rights Reserved. 
+# GVHMR Project Registration License (PRL) v1.0
 
-For more information see <https://github.com/zju3dv/GVHMR> 
-If you use this software, please cite the corresponding publications   
-listed on the above website. 
+Copyright (c) 2026 ZJU3DV Group at Zhejiang University
 
-Permission to use, copy, modify and distribute this software and its 
-documentation for educational, research and non-profit purposes only. 
-Any modification based on this work must be open-source and prohibited 
-for commercial use. 
-You must retain, in the source form of any derivative works that you  
-distribute, all copyright, patent, trademark, and attribution notices  
-from the source form of this work. 
- 
-For commercial uses of this software, please send email to xwzhou@zju.edu.cn
+We believe that advances in computer vision should benefit human health
+and well-being. We welcome stories about how GVHMR is making a positive
+difference in people's lives.
+
+This License covers the GVHMR code, documentation and model weights
+released under it (the "Software"). Subject to the terms below, you may
+use, copy, modify, merge, publish, distribute, sublicense and sell copies
+of the Software free of charge and without royalties.
+
+Third-party materials are governed by their own licenses. You are solely
+responsible for obtaining any necessary third-party licenses, including
+those for SMPL and SMPL-X.
+
+## Research, Educational, and Personal Use
+
+You may use the Software for academic research, education, evaluation or
+personal purposes without registration unless your use qualifies as
+Project Use under the next section.
+
+You may publish research results, papers and reports without registration.
+
+## Project Use and Registration
+
+All non-commercial projects are eligible for royalty-free use. For
+commercial projects, we offer the same terms when the primary purpose
+of the feature powered by GVHMR is to improve human health, promote
+physical activity or enhance quality of life.
+
+Examples include healthcare, medical education, rehabilitation, elderly
+care, assistive technologies, ergonomics, injury prevention, fitness,
+sports training and dance education.
+
+We do not currently license other commercial uses, including general-purpose
+motion capture services and animation production for entertainment.
+
+Use in an organization's project or in any commercial project ("Project
+Use") requires registration before work with the Software begins. This
+applies to internal and public projects at every stage, from research
+and testing through deployment, regardless of revenue.
+
+Register using the following form.
+
+https://docs.google.com/forms/d/e/1FAIpQLSff5QjjANlJ2hnXYqBSAzKWxEM58gIxPLh17-t3j3-MqO1a5w/viewform
+
+Provide the following details.
+
+- applicant or organization name
+- contact person's name and email address
+- project, product, service or system name
+- brief description of the intended use of GVHMR
+
+A complete and accurate submission automatically authorizes eligible
+Project Use. No approval, reply, registration fee or license fee is required.
+
+Register each materially distinct project separately. Updates, versions,
+experiments and deployments within the same project require no new registration.
+
+## Redistribution
+
+Include the copyright notice and this License with all copies or substantial
+portions of the Software. Recipients must independently comply with the
+registration requirements for their own projects. End users of a registered
+application need not register merely to use it.
+
+## No Trademark or Patent License
+
+The copyright holders' and contributors' names, trademarks and logos may
+be used only to identify the origin of the Software.
+
+No patent rights are granted, expressly or by implication.
+
+## Disclaimer
+
+The authors, copyright holders and contributors have no obligation to
+provide technical support, maintenance or updates. Users are responsible for
+validating the Software for their intended use, including medical use.
+
+THE SOFTWARE IS PROVIDED "AS IS" WITHOUT EXPRESS OR IMPLIED WARRANTIES,
+INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND
+NONINFRINGEMENT.
+
+TO THE EXTENT PERMITTED BY LAW, THE AUTHORS, COPYRIGHT HOLDERS AND
+CONTRIBUTORS DISCLAIM LIABILITY FOR ALL CLAIMS, DAMAGES AND OTHER
+LIABILITIES ARISING FROM THE SOFTWARE OR ITS USE, WHETHER IN CONTRACT,
+TORT OR OTHERWISE.
