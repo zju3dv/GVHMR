@@ -45,14 +45,16 @@ def parse_args_to_cfg():
     parser.add_argument("--use_dpvo", action="store_true", help="If true, use DPVO. By default not using DPVO.")
     parser.add_argument(
         "--f_mm",
-        type=int,
+        type=float,
         default=None,
-        help="Focal length of fullframe camera in mm. Leave it as None to use default values."
-        "For iPhone 15p, the [0.5x, 1x, 2x, 3x] lens have typical values [13, 24, 48, 77]."
-        "If the camera zoom in a lot, you can try 135, 200 or even larger values.",
+        help="Full-frame equivalent focal length in mm (e.g. 50.6). Omit to use the default. "
+        "For iPhone 15p, the [0.5x, 1x, 2x, 3x] lens have typical values [13, 24, 48, 77]. "
+        "For a long telephoto lens, try 135, 200 or a larger value.",
     )
     parser.add_argument("--verbose", action="store_true", help="If true, draw intermediate results")
     args = parser.parse_args()
+    if args.f_mm is not None and (not np.isfinite(args.f_mm) or args.f_mm <= 0):
+        parser.error("--f_mm must be a finite positive number")
 
     # Input
     video_path = Path(args.video)
