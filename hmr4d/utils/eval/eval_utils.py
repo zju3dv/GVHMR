@@ -46,6 +46,13 @@ def compute_camcoord_metrics(batch, pelvis_idxs=[1, 2], fps=30, mask=None):
     mpjpe = compute_jpe(pred_j3d, target_j3d) * m2mm
     pve = compute_jpe(pred_verts, target_verts) * m2mm
     accel = compute_error_accel(joints_pred=pred_j3d, joints_gt=target_j3d, fps=fps)
+    if mask is not None:
+        # Masking compacts the timeline. Only adjacent source frames form
+        # a valid second difference at the original sampling frequency.
+        frame_ids = torch.arange(batch["pred_j3d"].shape[0])[mask]
+        adjacent = frame_ids.diff() == 1
+        accel = accel[(adjacent[:-1] & adjacent[1:]).numpy()]
+
 
     camcoord_metrics = {
         "pa_mpjpe": pa_mpjpe,
