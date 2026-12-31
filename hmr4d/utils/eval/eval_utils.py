@@ -204,18 +204,16 @@ def batch_align_by_pelvis(data_list, pelvis_idxs=[1, 2]):
 
 
 def batch_compute_similarity_transform_torch(S1, S2):
+    """Align each point set in S1 to S2 by a rotation, scale and translation.
+
+    Accept (B, N, D) and (B, D, N) with D = 2 or 3. If both axes could be
+    coordinates, prefer (B, N, D) as used by compute_camcoord_metrics.
     """
-    Computes a similarity transform (sR, t) that takes
-    a set of 3D points S1 (3 x N) closest to a set of 3D points S2,
-    where R is an 3x3 rotation matrix, t 3x1 translation, s scale.
-    i.e. solves the orthogonal Procrutes problem.
-    """
-    transposed = False
-    if S1.shape[0] != 3 and S1.shape[0] != 2:
+    assert S1.shape == S2.shape
+    transposed = S1.shape[-1] in (2, 3)
+    if transposed:
         S1 = S1.permute(0, 2, 1)
         S2 = S2.permute(0, 2, 1)
-        transposed = True
-    assert S2.shape[1] == S1.shape[1]
 
     # 1. Remove mean.
     mu1 = S1.mean(axis=-1, keepdims=True)
