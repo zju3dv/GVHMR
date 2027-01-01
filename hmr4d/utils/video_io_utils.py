@@ -44,7 +44,10 @@ def read_video_np(video_path, start_frame=0, end_frame=-1, scale=1.0):
     return frames
 
 
-def get_video_reader(video_path):
+def get_video_reader(video_path, scale=1.0):
+    if scale != 1.0:
+        filters = [("scale", f"iw*{scale}:ih*{scale}")]
+        return iio.imiter(video_path, plugin="pyav", filter_sequence=filters, thread_type="FRAME")
     return iio.imiter(video_path, plugin="pyav")
 
 

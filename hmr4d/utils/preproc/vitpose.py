@@ -2,8 +2,7 @@ import torch
 import torch.nn.functional as F
 import numpy as np
 from .vitpose_pytorch import build_model
-from .vitfeat_extractor import get_batch
-from tqdm import tqdm
+from .vitfeat_extractor import iter_batches
 
 from hmr4d.utils.kpts.kp2d_utils import keypoints_from_heatmaps
 from hmr4d.utils.geo_transform import cvt_p2d_from_pm1_to_i
@@ -21,20 +20,11 @@ class VitPoseExtractor:
 
     @torch.no_grad()
     def extract(self, video_path, bbx_xys, img_ds=0.5):
-        # Get the batch
-        if isinstance(video_path, str):
-            imgs, bbx_xys = get_batch(video_path, bbx_xys, img_ds=img_ds)
-        else:
-            assert isinstance(video_path, torch.Tensor)
-            imgs = video_path
-
-        # Inference
-        L, _, H, W = imgs.shape  # (L, 3, H, W)
-        batch_size = 16
         vitpose = []
-        for j in tqdm(range(0, L, batch_size), desc="ViTPose", leave=self.tqdm_leave):
+        batches = iter_batches(video_path, bbx_xys, img_ds, desc="ViTPose", leave=self.tqdm_leave)
+        for imgs_batch, bbx_xys_batch in batches:
             # Heat map
-            imgs_batch = imgs[j : j + batch_size, :, :, 32:224].cuda()
+            imgs_batch = imgs_batch[:, :, :, 32:224].cuda()
             if self.flip_test:
                 heatmap, heatmap_flipped = self.pose(torch.cat([imgs_batch, imgs_batch.flip(3)], dim=0)).chunk(2)
                 heatmap_flipped = flip_heatmap_coco17(heatmap_flipped)
@@ -45,7 +35,7 @@ class VitPoseExtractor:
 
             if False:
                 # Get joint
-                bbx_xys_batch = bbx_xys[j : j + batch_size].cuda()
+                bbx_xys_batch = bbx_xys_batch.cuda()
                 method = "hard"
                 if method == "hard":
                     kp2d_pm1, conf = get_heatmap_preds(heatmap)
@@ -58,7 +48,6 @@ class VitPoseExtractor:
                 kp2d = torch.cat([kp2d, conf], dim=-1)
 
             else:  # postprocess from mmpose
-                bbx_xys_batch = bbx_xys[j : j + batch_size]
                 heatmap = heatmap.clone().cpu().numpy()
                 center = bbx_xys_batch[:, :2].numpy()
                 scale = (torch.cat((bbx_xys_batch[:, [2]] * 24 / 32, bbx_xys_batch[:, [2]]), dim=1) / 200).numpy()
