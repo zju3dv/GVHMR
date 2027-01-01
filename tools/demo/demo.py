@@ -4,6 +4,7 @@ import pytorch_lightning as pl
 import numpy as np
 import argparse
 from hmr4d.utils.pylogger import Log
+from hmr4d.utils.demo_cache import demo_output_dir
 import hydra
 from hydra import initialize_config_module, compose
 from pathlib import Path
@@ -77,9 +78,9 @@ def parse_args_to_cfg():
         register_store_gvhmr()
         cfg = compose(config_name="demo", overrides=overrides)
 
-    # Output
+    # Resolve the cache before accessing any paths interpolated from output_dir.
+    cfg.output_dir = str(demo_output_dir(cfg.output_dir, video_path, cfg.static_cam, cfg.use_dpvo, cfg.f_mm))
     Log.info(f"[Output Dir]: {cfg.output_dir}")
-    Path(cfg.output_dir).mkdir(parents=True, exist_ok=True)
     Path(cfg.preprocess_dir).mkdir(parents=True, exist_ok=True)
 
     # Copy raw-input-video to video_path
