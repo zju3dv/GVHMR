@@ -40,6 +40,13 @@ python tools/demo/demo.py --video=docs/example_video/tennis.mp4 -s
 python tools/demo/demo_folder.py -f inputs/demo/folder_in -d outputs/demo/folder_out -s
 ```
 
+The demo reads the input video once to identify its contents before checking the cache.
+The first run keeps the usual output directory. If a video with the same name has
+different contents, the camera mode or focal length changes, or the directory
+contains results from an older demo without a cache marker, look under
+`<output_dir>/runs/<key>/` for the new run. The log prints the exact directory.
+Use a fresh `--output_root` after changing model weights or code.
+
 ### Reproduce
 1. **Test**:
 To reproduce the 3DPW, RICH, and EMDB results in a single run, use the following command:
