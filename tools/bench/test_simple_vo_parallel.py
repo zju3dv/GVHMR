@@ -76,6 +76,30 @@ PycolmapRansacTwoViewGeometrySolver.solve = _safe_solve
 # ---------------------------------------------------------------------------
 
 
+def test_sampled_frame_pairs():
+    from hmr4d.utils.preproc.relpose.simple_vo import SimpleVO, _sample_frames
+
+    class PairStub:
+        def clone(self):
+            return PairStub()
+
+        def match_np(self, prev, curr):
+            return prev, curr
+
+        def solve(self, prev, curr):
+            delta = np.eye(4)
+            delta[0, 3] = curr - prev
+            return delta
+
+    for length, expected in [(1, [0]), (8, [0, 7]), (9, [0, 8]), (18, [0, 8, 16, 17])]:
+        for workers in (1, 4):
+            vo = SimpleVO("unused", num_workers=workers)
+            samples = _sample_frames(iter(range(length)), vo.step)
+            frames = (frame for _, frame in samples)
+            poses = vo.process_video_T_w2c_list_np(frames, PairStub(), PairStub())
+            np.testing.assert_array_equal([pose[0, 3] for pose in poses], expected)
+
+
 def test_matcher_clone():
     m = Matcher("sift")
     c = m.clone()
@@ -190,6 +214,7 @@ def main():
     failures = []
 
     unit_tests = [
+        ("sampled frame pairs", test_sampled_frame_pairs),
         ("matcher.clone()", test_matcher_clone),
         ("solver.clone()", test_solver_clone),
         ("solver.clone() preserves CameraParams", test_solver_clone_preserves_camera_params),
